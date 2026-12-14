@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>守山高校60期生同窓会大抽選会</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== 画面1：抽選設定 ===== -->
+
+  <section id="setting-screen">
+
+    
+<header class="main-header">
+  <p class="sub-title">守山高校60期生同窓会</p>
+  <h1>大抽選会</h1>
+  <p class="header-message">SPECIAL LOTTERY EVENT</p>
+</header>
+
+    <main class="setting-container">
+
+      <section class="setting-area">
+        <h2>🎯 抽選番号の設定</h2>
+        <p>抽選する番号の範囲を指定してください。</p>
+
+        <div class="range-inputs">
+          <div>
+            <label for="min-number">最小値</label>
+            <input type="number" id="min-number" value="1">
+          </div>
+
+          <span>～</span>
+
+          <div>
+            <label for="max-number">最大値</label>
+            <input type="number" id="max-number" value="100">
+          </div>
+        </div>
+
+        <div class="roulette-setting">
+          <h3>🎰 ルーレット演出</h3>
+          <label>
+            <input type="checkbox" id="roulette-toggle" checked>
+            数字が高速で切り替わる演出を使う
+          </label>
+        </div>
+
+        <button id="start-button">
+          抽選会をスタート！
+        </button>
+
+        <p class="setting-note">
+          ※一度抽選された番号は、再び抽選されません。
+        </p>
+      </section>
+
+    </main>
+
+  </section>
+
+
+  <!-- ===== 画面2：抽選本番 ===== -->
+
+  <section id="lottery-screen" class="hidden">
+
+    <header class="lottery-header">
+      <div>
+        <p class="sub-title">MORIYAMA HIGH SCHOOL</p>
+        <h1>守山高校60期生同窓会 大抽選会</h1>
+      </div>
+
+      <button id="back-button">
+        ← 設定画面に戻る
+      </button>
+    </header>
+
+    <main class="lottery-layout">
+
+      <!-- 抽選エリア -->
+
+      <section class="result-area">
+
+        <p class="result-label">今回の当選番号</p>
+
+        <div id="result-number">?</div>
+
+        <p id="draw-message">
+          準備ができたら抽選ボタンを押してください！
+        </p>
+
+        <button id="draw-button">
+          抽選する！
+        </button>
+
+      </section>
+
+
+     
+      <!-- 当選履歴 -->
+
+      <aside class="history-area" id="history-area">
+
+        <div class="history-heading">
+          <h2>🏆 当選番号一覧</h2>
+          <button id="history-expand-button">拡大表示 ↗</button>
+        </div>
+
+        <p id="history-count">当選者数</p>
+
+        <div id="history-list">
+          <p class="empty-message">
+            まだ当選番号はありません。
+          </p>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- リセットボタン -->
+
+    <button id="reset-button">
+      抽選をリセットする
+    </button>
+
+    <!-- 当選番号一覧の拡大表示 -->
+
+    <div id="history-modal" class="hidden">
+
+      <div class="history-modal-header">
+        <h2>🏆 当選番号一覧</h2>
+        <button id="history-close-button">閉じる ✕</button>
+      </div>
+
+      <p id="modal-history-count">当選者数：0人</p>
+
+      <div id="modal-history-list"></div>
+
+    </div>
+
+  </section>
+
+
+
+  <footer>
+    <p>守山高校60期生同窓会</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

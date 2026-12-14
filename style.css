@@ -1,0 +1,506 @@
+
+/* ===== 全体設定 ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  background: linear-gradient(135deg, #32134F, #7042A0, #B68AE0);
+  color: white;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== 共通タイトル ===== */
+
+.main-header {
+  text-align: center;
+  padding: 65px 15px 35px;
+}
+
+.sub-title {
+  color: #F3CF72;
+  letter-spacing: 5px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.main-header h1 {
+  font-size: 40px;
+  line-height: 1.5;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.header-message {
+  color: #E7D5F8;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* ===== 設定画面 ===== */
+
+.setting-container {
+  max-width: 650px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+}
+
+.setting-area {
+  background: #FFF9FF;
+  color: #48216D;
+  border-radius: 25px;
+  padding: 45px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.setting-area h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.setting-area > p {
+  margin-bottom: 25px;
+}
+
+.range-inputs {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.range-inputs div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.range-inputs label {
+  font-weight: bold;
+}
+
+.range-inputs input {
+  width: 130px;
+  padding: 15px;
+  border: 2px solid #C9A7F5;
+  border-radius: 12px;
+  font-size: 24px;
+  text-align: center;
+  color: #48216D;
+}
+
+.range-inputs span {
+  font-size: 25px;
+  font-weight: bold;
+  padding-bottom: 12px;
+}
+
+.roulette-setting {
+  background: #F0E5FA;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 30px 0;
+}
+
+.roulette-setting h3 {
+  margin-bottom: 12px;
+}
+
+.roulette-setting label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roulette-setting input {
+  width: 18px;
+  height: 18px;
+  accent-color: #7042A0;
+}
+
+#start-button {
+  background: linear-gradient(135deg, #7042A0, #A779D1);
+  color: white;
+  padding: 18px 45px;
+  border-radius: 40px;
+  font-size: 22px;
+  box-shadow: 0 6px 0 #48216D;
+}
+
+.setting-note {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #957AAE;
+}
+
+/* ===== 画面切り替え ===== */
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== 抽選画面ヘッダー ===== */
+
+.lottery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 4%;
+}
+
+.lottery-header h1 {
+  font-size: 25px;
+}
+
+#back-button {
+  background: #FFF9FF;
+  color: #48216D;
+  padding: 12px 20px;
+  border-radius: 25px;
+  white-space: nowrap;
+}
+
+/* ===== 抽選画面のレイアウト ===== */
+
+.lottery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 25px;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 4%;
+  align-items: start;
+}
+
+/* ===== 抽選結果 ===== */
+
+.result-area {
+  background: #FFF9FF;
+  color: #48216D;
+  border-radius: 25px;
+  padding: 65px 25px;
+  text-align: center;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.result-label {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#result-number {
+  color: #7042A0;
+  font-size: clamp(100px, 16vw, 180px);
+  font-weight: bold;
+  margin: 20px 0;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#draw-message {
+  margin: 15px 0 30px;
+  font-size: 16px;
+}
+
+#draw-button {
+  background: linear-gradient(135deg, #E7B94F, #FFE59B);
+  color: #48216D;
+  font-size: 30px;
+  padding: 22px 75px;
+  border-radius: 50px;
+  box-shadow: 0 7px 0 #B88B32;
+}
+
+#draw-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #B88B32;
+}
+
+/* ===== 当選履歴 ===== */
+
+.history-area {
+  background: #FFF9FF;
+  color: #48216D;
+  border-radius: 20px;
+  padding: 25px;
+  max-height: 75vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.history-area h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+#history-count {
+  color: #79579A;
+  margin-bottom: 18px;
+}
+
+#history-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.history-number {
+  background: #F0E5FA;
+  border: 2px solid #C9A7F5;
+  border-radius: 12px;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.empty-message {
+  color: #957AAE;
+  grid-column: 1 / -1;
+  font-size: 14px;
+}
+
+/* ===== リセット ===== */
+
+#reset-button {
+  display: block;
+  margin: 30px auto;
+  padding: 13px 35px;
+  background: #48216D;
+  color: white;
+  border: 2px solid #D8B9F5;
+  border-radius: 30px;
+  font-size: 15px;
+}
+
+/* ===== フッター ===== */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #E7D5F8;
+  font-size: 13px;
+}
+
+/* ===== スマートフォン対応 ===== */
+
+@media (max-width: 750px) {
+
+  .main-header h1 {
+    font-size: 29px;
+  }
+
+  .lottery-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .lottery-header h1 {
+    font-size: 20px;
+  }
+
+  .lottery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result-area {
+    min-height: 380px;
+    padding: 35px 15px;
+  }
+
+  #result-number {
+    font-size: 100px;
+  }
+
+  #draw-button {
+    font-size: 23px;
+    padding: 18px 45px;
+  }
+
+  .history-area {
+    max-height: 400px;
+  }
+}
+
+
+
+/* ===== メインタイトル ===== */
+
+.main-header {
+  text-align: center;
+}
+
+.main-header .sub-title {
+  color: #F3CF72;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 12px;
+}
+
+.main-header h1 {
+  color: #FFFFFF;
+  font-size: clamp(65px, 8vw, 105px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  margin: 10px 0;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.main-header .header-message {
+  color: #E5D1F5;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-top: 18px;
+}
+
+/* ===== 当選番号の決定演出 ===== */
+
+@keyframes winner-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#result-number.winner-animation {
+  animation: winner-pop 0.6s ease-out;
+}
+
+#result-number.gold {
+  color: #D69B19;
+  text-shadow: 0 4px 15px rgba(243, 207, 114, 0.5);
+}
+
+/* 金色から紫色へ戻る */
+#result-number {
+  transition: color 3s ease, text-shadow 3s ease;
+}
+
+#result-number.purple-return {
+  color: #7042A0;
+  text-shadow: none;
+}
+
+/* ===== 当選番号の金色演出 ===== */
+
+#result-number {
+  transition: color 1.5s ease, text-shadow 2.5s ease;
+}
+
+#result-number.gold {
+  color: #D69B19 !important;
+  text-shadow: 0 4px 15px rgba(243, 207, 114, 0.5);
+  transition: none !important;
+}
+/* ===== 当選番号一覧の拡大表示 ===== */
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.history-heading h2 {
+  margin-bottom: 0;
+}
+
+#history-expand-button {
+  background: #7042A0;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#history-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #32134F, #7042A0);
+  padding: 35px 5%;
+  overflow-y: auto;
+}
+
+.history-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.history-modal-header h2 {
+  font-size: 30px;
+  color: #F3CF72;
+}
+
+#history-close-button {
+  background: #FFF9FF;
+  color: #48216D;
+  padding: 12px 20px;
+  border-radius: 25px;
+}
+
+#modal-history-count {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+#modal-history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 15px;
+}
+
+#modal-history-list .history-number {
+  background: #FFF9FF;
+  color: #7042A0;
+  border: 2px solid #F3CF72;
+  padding: 20px 5px;
+  font-size: 32px;
+  border-radius: 15px;
+}
